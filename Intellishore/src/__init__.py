@@ -4,6 +4,7 @@ modular implementation following SOLID principles.
 """
 
 from .utils.config import Config
+from .core.authentication import AuthenticationGuard, AuthenticationResult, AuthenticationStatus
 from .core.data_loader import DataLoader
 from .core.feature_engineer import FeatureEngineer
 from .core.model_trainer import ModelTrainer
@@ -13,6 +14,9 @@ from .monitoring.model_monitor import ModelMonitor
 
 __all__ = [
     'Config',
+    'AuthenticationGuard',
+    'AuthenticationResult',
+    'AuthenticationStatus',
     'DataLoader',
     'FeatureEngineer',
     'ModelTrainer',

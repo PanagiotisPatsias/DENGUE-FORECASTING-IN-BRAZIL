@@ -100,6 +100,9 @@ def prepare_training_data_from_uploads(dengue_file, sst_file):
     except Exception as exc:
         raise ValueError(f"Could not read uploaded files: {exc}") from exc
 
+    if dengue_df.empty:
+        raise ValueError("Dengue dataset is empty")
+
     required_dengue_cols = {"data_iniSE", "casos_est"}
     if not required_dengue_cols.issubset(dengue_df.columns):
         missing = required_dengue_cols - set(dengue_df.columns)

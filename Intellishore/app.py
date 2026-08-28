@@ -96,6 +96,7 @@ def prepare_training_data_from_uploads(dengue_file, sst_file):
 
     try:
         dengue_df = _read_uploaded_csv(dengue_file)
+        data_loader.validate_dengue_data(dengue_df)
         sst_df = _read_uploaded_csv(sst_file)
     except Exception as exc:
         raise ValueError(f"Could not read uploaded files: {exc}") from exc
